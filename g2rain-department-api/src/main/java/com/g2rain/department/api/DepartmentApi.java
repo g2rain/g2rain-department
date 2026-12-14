@@ -8,9 +8,8 @@ import com.g2rain.common.model.PageSelectListDto;
 import com.g2rain.common.model.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.GetMapping;
-
 import java.util.List;
+import org.springframework.web.service.annotation.GetExchange;
 
 
 /**
@@ -28,7 +27,7 @@ public interface DepartmentApi {
      * @param selectDto 查询条件 DTO
      * @return 数据列表
      */
-    @GetMapping("/list")
+    @GetExchange("/list")
     @Operation(summary = "查询部门表列表", description = "根据查询条件返回部门表列表")
     Result<List<DepartmentVo>> selectList(DepartmentSelectDto selectDto);
 
@@ -38,7 +37,7 @@ public interface DepartmentApi {
      * @param selectDto 查询条件DTO（包含分页参数）
      * @return 分页数据
      */
-    @GetMapping("/page")
+    @GetExchange("/page")
     @Operation(summary = "分页查询部门表列表", description = "分页查询部门表列表")
     Result<PageData<DepartmentVo>> selectPage(PageSelectListDto<DepartmentSelectDto> selectDto);
 
@@ -48,7 +47,7 @@ public interface DepartmentApi {
      * @param selectDto 查询条件 DTO
      * @return 部门树形结构
      */
-    @GetMapping("/tree")
+    @GetExchange("/tree")
     @Operation(summary = "查询部门树形结构", description = "根据查询条件返回有层级关系的部门树")
     Result<List<DepartmentTreeVo>> selectTree(DepartmentSelectDto selectDto);
 }
